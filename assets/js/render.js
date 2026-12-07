@@ -47,6 +47,14 @@
   function statusPill(status) {
     return el("span", { class: "status status--" + status, text: STATUS[status] || status });
   }
+  // "Built with" label followed by one tag per technology.
+  function stackTags(stack) {
+    if (!stack || !stack.length) return null;
+    return el("div", { class: "project__stack" }, [
+      el("span", { class: "project__stack-label", text: "Built with" }),
+      el("ul", { class: "tags" }, stack.map(function (t) { return el("li", { class: "tag", text: t }); }))
+    ]);
+  }
 
   var person = data.person || {};
   var links = data.links || {};
@@ -144,7 +152,9 @@
           g.note ? el("p", { class: "project-group__note", text: g.note }) : null
         ]) : null
       ]);
-      var rows = el("div", { class: "projects" });
+      // A group made only of internal tools (no case studies) is drawn as a compact card grid.
+      var allCompact = items.every(function (p) { return p.confidential; });
+      var rows = el("div", { class: "projects" + (allCompact ? " projects--cards" : "") });
       items.forEach(function (p) { rows.appendChild(projectRow(p)); });
       groupNode.appendChild(rows);
       projectList.appendChild(groupNode);
@@ -213,7 +223,7 @@
   function projectRow(p) {
     var l = p.links || {};
     var items = [];
-    if (p.caseStudy) items.push(el("li", null, [link(caseHref(p.id), "Read the case study")]));
+    if (p.caseStudy) items.push(el("li", null, [link(caseHref(p.id), "Read the case study", "project__cta")]));
     if (l.live) items.push(el("li", null, [link(l.live, "Open live site")]));
     if (l.code) items.push(el("li", null, [link(l.code, "Read the code")]));
     if (l.notion) items.push(el("li", null, [link(l.notion, "Notion write-up")]));
@@ -226,9 +236,7 @@
         p.context ? el("p", { class: "project__context", text: p.context }) : null,
         el("p", { class: "project__summary", text: p.summary }),
         p.how ? el("p", { class: "project__how", text: p.how }) : null,
-        p.stack && p.stack.length && !p.confidential
-          ? el("p", { class: "project__stack" }, [el("span", { class: "project__stack-label", text: "Built with: " }), p.stack.join(", ")])
-          : null,
+        p.confidential ? null : stackTags(p.stack),
         items.length ? el("ul", { class: "project__links" }, items) : null
       ]),
       p.image
@@ -349,7 +357,7 @@
         el("h1", { class: "case__title", text: p.title }),
         p.context ? el("p", { class: "case__context", text: p.context }) : null,
         el("p", { class: "case__summary", text: p.summary }),
-        p.stack && p.stack.length ? el("p", { class: "project__stack" }, [el("span", { class: "project__stack-label", text: "Built with: " }), p.stack.join(", ")]) : null,
+        stackTags(p.stack),
         linkItems.length ? el("ul", { class: "project__links" }, linkItems) : null
       ]),
       caseVideo ? el("section", { class: "case__section", id: "case-video" }, [

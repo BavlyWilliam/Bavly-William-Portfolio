@@ -53,7 +53,7 @@
         <a href="#videos" data-nav="videos">Videos</a>
         <a href="#creative">Creative</a>
         <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a class="site-nav__cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -68,7 +68,7 @@
         <div class="hero__actions">
           <a class="button button--primary" data-bind-mailto href="mailto:bavlywilliamwork@gmail.com">Email me</a>
           <a class="button" data-bind-whatsapp href="https://wa.me/201271136118">WhatsApp me</a>
-          <a class="button" href="#work">See the work</a>
+          <a class="button button--ghost" href="#work">See the work</a>
           <a class="button" data-bind-cv href="#" hidden>Download CV</a>
         </div>
       </div>
@@ -123,7 +123,7 @@
       </dl>
       <div class="project-groups" data-list="projects"><section class="project-group" aria-labelledby="group-work"><div class="project-group__head"><h3 class="project-group__title" id="group-work">At work</h3>
 <p class="project-group__note">Tools I built for my own team at Concentrix on the Microsoft account, where I resolve Microsoft partner requests and escalations. Described without internal data, screenshots or system names.</p></div>
-<div class="projects"><article class="project project--compact" id="project-ai-taxonomy"><div class="project__status"><span class="status status--live">Live</span></div>
+<div class="projects projects--cards"><article class="project project--compact" id="project-ai-taxonomy"><div class="project__status"><span class="status status--live">Live</span></div>
 <div class="project__body"><h4 class="project__title">AI case taxonomy agent</h4>
 <p class="project__context">Copilot Studio</p>
 <p class="project__summary">Categorises incoming cases against a written rule set, so every case lands in the same category no matter who handles it.</p>
@@ -172,9 +172,13 @@
 <p class="project__context">Freelance client, small business</p>
 <p class="project__summary">Selenium drives WhatsApp Web directly in Firefox, classifies every message in the client's purchase group and writes each purchase to Google Sheets, where an analysis tab shows the top spender against budget, the top vendor and the top-spending project.</p>
 <p class="project__how">A rule-based parser reads the standard template. Messages it can't read go to Gemini, and the answer passes the same validator before anything is written. Each client has its own sheet, token and log.</p>
-<p class="project__stack"><span class="project__stack-label">Built with: </span>
-Python, Selenium, Google Sheets API, OAuth, Gemini API</p>
-<ul class="project__links"><li><a href="case-whatsapp.html">Read the case study</a></li>
+<div class="project__stack"><span class="project__stack-label">Built with</span>
+<ul class="tags"><li class="tag">Python</li>
+<li class="tag">Selenium</li>
+<li class="tag">Google Sheets API</li>
+<li class="tag">OAuth</li>
+<li class="tag">Gemini API</li></ul></div>
+<ul class="project__links"><li><a href="case-whatsapp.html" class="project__cta">Read the case study</a></li>
 <li><a href="https://github.com/BavlyWilliam/Whatsapp-accounting-automation" rel="noopener">Read the code</a></li>
 <li><a href="#video-whatsapp-explainer">Watch the video</a></li></ul></div>
 <div class="project__thumb" aria-hidden="true"></div></article>
@@ -183,9 +187,15 @@ Python, Selenium, Google Sheets API, OAuth, Gemini API</p>
 <p class="project__context">For a printed Italian course book</p>
 <p class="project__summary">Book owners scan a QR code printed in the book and get every unit's audio on their phone. No app, no account, no download.</p>
 <p class="project__how">Static site on GitHub Pages with audio streamed from Cloudflare R2. Each unit has its own link, so a QR code can open a specific lesson. A small Cloudflare Worker counts each scan before opening the page.</p>
-<p class="project__stack"><span class="project__stack-label">Built with: </span>
-HTML, JavaScript, GitHub Pages, Cloudflare R2, Cloudflare Workers, Cloudflare D1, Python</p>
-<ul class="project__links"><li><a href="case-audio-companion.html">Read the case study</a></li>
+<div class="project__stack"><span class="project__stack-label">Built with</span>
+<ul class="tags"><li class="tag">HTML</li>
+<li class="tag">JavaScript</li>
+<li class="tag">GitHub Pages</li>
+<li class="tag">Cloudflare R2</li>
+<li class="tag">Cloudflare Workers</li>
+<li class="tag">Cloudflare D1</li>
+<li class="tag">Python</li></ul></div>
+<ul class="project__links"><li><a href="case-audio-companion.html" class="project__cta">Read the case study</a></li>
 <li><a href="https://bavlywilliam.github.io/Audio-Books-website/" rel="noopener">Open live site</a></li>
 <li><a href="https://github.com/BavlyWilliam/Audio-Books-website" rel="noopener">Read the code</a></li>
 <li><a href="#video-parla-case-study">Watch the video</a></li></ul></div>
@@ -195,9 +205,17 @@ HTML, JavaScript, GitHub Pages, Cloudflare R2, Cloudflare Workers, Cloudflare D1
 <p class="project__context">Live language-course business I co-run. I own everything except the teaching.</p>
 <p class="project__summary">I run the marketing: the content strategy and calendar, the creative assets and videos, the social pages and the Meta ads. I also audited more than 100 sales chats and built an AI sales assistant for Messenger.</p>
 <p class="project__how">Scripted answers handle the predictable questions without calling a model, and more than 330 automated tests check those rules and conversation paths. Only what the scripts don't cover goes to Gemini 3.1, with Groq as a backup. Keeping that AI fallback small was the point: it keeps token use, and cost, down. Every chat now gets an answer in seconds instead of hours, without hiring someone to reply by hand.</p>
-<p class="project__stack"><span class="project__stack-label">Built with: </span>
-Content strategy, Meta Ads, Creative production, Python, FastAPI, Messenger Platform, Gemini API, Groq API, pytest</p>
-<ul class="project__links"><li><a href="case-parla-system.html">Read the case study</a></li>
+<div class="project__stack"><span class="project__stack-label">Built with</span>
+<ul class="tags"><li class="tag">Content strategy</li>
+<li class="tag">Meta Ads</li>
+<li class="tag">Creative production</li>
+<li class="tag">Python</li>
+<li class="tag">FastAPI</li>
+<li class="tag">Messenger Platform</li>
+<li class="tag">Gemini API</li>
+<li class="tag">Groq API</li>
+<li class="tag">pytest</li></ul></div>
+<ul class="project__links"><li><a href="case-parla-system.html" class="project__cta">Read the case study</a></li>
 <li><a href="#video-sales-assistant">Watch the video</a></li></ul></div>
 <div class="project__thumb"><img src="assets/img/cover-a1.webp" alt="Cover of the Parla Italiano A1 course book" loading="lazy" width="352" height="416"></div></article>
 <article class="project" id="project-orchestrator"><div class="project__status"><span class="status status--prototype">Prototype</span></div>
@@ -205,9 +223,12 @@ Content strategy, Meta Ads, Creative production, Python, FastAPI, Messenger Plat
 <p class="project__context">Personal project</p>
 <p class="project__summary">Takes a request, asks follow-up questions when something important is missing, and recommends an AI model with its reasons, using live benchmark data.</p>
 <p class="project__how">Python command-line tool using Gemini structured outputs (Pydantic), benchmark data from the Artificial Analysis API, and a SQLite history of every run.</p>
-<p class="project__stack"><span class="project__stack-label">Built with: </span>
-Python, Gemini API, Pydantic, SQLite</p>
-<ul class="project__links"><li><a href="case-orchestrator.html">Read the case study</a></li>
+<div class="project__stack"><span class="project__stack-label">Built with</span>
+<ul class="tags"><li class="tag">Python</li>
+<li class="tag">Gemini API</li>
+<li class="tag">Pydantic</li>
+<li class="tag">SQLite</li></ul></div>
+<ul class="project__links"><li><a href="case-orchestrator.html" class="project__cta">Read the case study</a></li>
 <li><a href="https://github.com/BavlyWilliam/AI-Orchestrator" rel="noopener">Read the code</a></li></ul></div>
 <div class="project__thumb"><img src="assets/img/orchestrator-architecture.webp" alt="Architecture diagram of the AI model orchestrator" loading="lazy" width="352" height="416"></div></article>
 <article class="project" id="project-voice-kit"><div class="project__status"><span class="status status--working">Working build</span></div>
@@ -215,15 +236,17 @@ Python, Gemini API, Pydantic, SQLite</p>
 <p class="project__context">Personal project, used to produce the course audio</p>
 <p class="project__summary">Clones a voice from a 1 to 2 minute recording and reads any text in 23 languages. Runs on your own PC, and nothing is uploaded.</p>
 <p class="project__how">Local Gradio app on the open-source Chatterbox models, with a consent step and an automatic quality check on every result.</p>
-<p class="project__stack"><span class="project__stack-label">Built with: </span>
-Python, Gradio, PyTorch</p>
-<ul class="project__links"><li><a href="case-voice-kit.html">Read the case study</a></li>
+<div class="project__stack"><span class="project__stack-label">Built with</span>
+<ul class="tags"><li class="tag">Python</li>
+<li class="tag">Gradio</li>
+<li class="tag">PyTorch</li></ul></div>
+<ul class="project__links"><li><a href="case-voice-kit.html" class="project__cta">Read the case study</a></li>
 <li><a href="https://github.com/BavlyWilliam/voice-clone-kit" rel="noopener">Read the code</a></li>
 <li><a href="#video-parla-case-study">Watch the video</a></li></ul></div>
 <div class="project__thumb" aria-hidden="true"></div></article></div></section></div>
     </section>
 
-    <section class="section wrap" id="videos" aria-labelledby="videos-title">
+    <section class="section section--band wrap" id="videos" aria-labelledby="videos-title">
       <div class="section__head">
         <h2 class="section__title" id="videos-title">Videos</h2>
         <p class="section__note">The builds running, explained. Each video links back to its case study.</p>
@@ -274,7 +297,7 @@ Python, Gradio, PyTorch</p>
       <p class="section__more"><a data-bind-href="behance" href="https://www.behance.net/bavlywilliam">See everything on Behance</a></p>
     </section>
 
-    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+    <section class="section section--band wrap" id="experience" aria-labelledby="experience-title">
       <div class="section__head">
         <h2 class="section__title" id="experience-title">Experience</h2>
         <p class="section__note">Customer-facing roles at Concentrix, Klover and Radisson, automating the work around the job.</p>
