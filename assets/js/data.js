@@ -28,7 +28,7 @@
 */
 
 window.PORTFOLIO = {
-  updated: "November 2026",
+  updated: "December 2026",
 
   person: {
     name: "Bavly William",

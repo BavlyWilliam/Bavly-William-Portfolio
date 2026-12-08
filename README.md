@@ -198,11 +198,12 @@ flowchart LR
 |---|---|---|
 | `assets/js/data.js` | Every project, video, image, job and link, including the YouTube channel | **Yes, this is the only file you edit** |
 | `assets/js/render.js` | Reads `data.js` and builds the sections | No |
+| `assets/js/nav.js` | The glass navigation bar: scrolled state, active-section indicator you can drag between sections, phone menu. Links still work without it | No |
 | `tools/prerender.js` | Writes the sections into the HTML and creates the `case-<id>.html` pages. Run `node tools/prerender.js` after editing `data.js` | Run it, don't edit it |
 | `index.html` | Home page template, SEO and link-preview tags, the hero demo. The sections between the tags are filled in by the pre-render | Rarely, outside the sections |
 | `case.html` | Template for every case study, and the page behind older `case.html?p=<project id>` links | No |
 | `case-<id>.html` | One static page per case study, generated | No, regenerate them |
-| `assets/css/site.css` | Colours, type, layout, the hero animation | Rarely |
+| `assets/css/site.css` | Colours, type, layout, the hero animation, the glass navigation | Rarely |
 | `assets/img/` | Avatars, project images, `og.png` link-preview image, the BAV logo and robot icon | Add images here |
 | `assets/img/readme/` | The project cards and robot tile used only in this README | When a featured project changes |
 | `assets/fonts/` | Self-hosted Bricolage Grotesque and Public Sans | No |
