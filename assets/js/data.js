@@ -564,6 +564,15 @@ window.PORTFOLIO = {
       file: ""
     },
     {
+      id: "excel-vba",
+      title: "Why I replaced AI with Excel VBA",
+      youtubeId: "cfmzEwAdbXY",
+      vertical: true,
+      // Export its thumbnail as assets/img/video-excel-vba.webp and put the path here:
+      poster: "",
+      file: ""
+    },
+    {
       id: "whatsapp-explainer",
       title: "How the WhatsApp purchase logger works, in 49 seconds",
       youtubeId: "1Zm951PmB_0",
